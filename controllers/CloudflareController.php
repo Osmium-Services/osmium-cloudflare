@@ -88,7 +88,7 @@ class CloudflareController extends AdminController
             'purge-urls' => $this->purgeUrls($purger, $this->postedUrls($config)),
             'purge-everything' => $purger->sendEverything(),
             'dev-on' => $client->setDevelopmentMode(true),
-            'dev-off' => $client->setDevelopmentMode(false),
+            default => $client->setDevelopmentMode(false), // 'dev-off'
         };
 
         $this->rememberDevelopmentMode($action, $result['ok']);
@@ -131,12 +131,12 @@ class CloudflareController extends AdminController
             'purge-urls' => 'cache cleared for the listed URLs',
             'purge-everything' => 'cache cleared for the whole zone',
             'dev-on' => 'development mode switched on',
-            'dev-off' => 'development mode switched off',
+            default => 'development mode switched off', // 'dev-off'
         };
     }
 
-    /** @return ?array{ok: bool, error: string, name: string, status: string, devMode: bool} */
-    private function zoneStatus(CloudflareConfig $config): ?array
+    /** @return array{ok: bool, error: string, name: string, status: string, devMode: bool} */
+    private function zoneStatus(CloudflareConfig $config): array
     {
         $client = new CloudflareClient(apiToken: $config->apiToken, zoneId: $config->zoneId);
         $zone = $client->zone();
