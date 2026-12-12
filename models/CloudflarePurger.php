@@ -150,7 +150,12 @@ class CloudflarePurger
         $decoded = \json_decode((string) \file_get_contents($this->statePath), associative: true);
         $valid = \is_array($decoded);
 
-        return $valid ? \array_merge($empty, $decoded) : $empty;
+        if (!$valid) return $empty;
+
+        /** @var array{sent: int[], pending: bool, site: bool, urls: string[]} $state */
+        $state = \array_merge($empty, $decoded);
+
+        return $state;
     }
 
     /** @param array<string, mixed> $state */

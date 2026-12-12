@@ -125,14 +125,16 @@ class CloudflareClient
     public static function curl(string $method, string $url, string $token, ?array $body): ?array
     {
         $ch = \curl_init($url);
-        \curl_setopt_array($ch, [
+        /** @var array<int, mixed> $options */
+        $options = [
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $token, 'Content-Type: application/json'],
             CURLOPT_POSTFIELDS => $body === null ? null : \json_encode($body),
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT => 3,
             CURLOPT_TIMEOUT => 5, // A purge must never hold up an admin save
-        ]);
+        ];
+        \curl_setopt_array($ch, $options);
 
         $response = \curl_exec($ch);
         $failed = !\is_string($response);
