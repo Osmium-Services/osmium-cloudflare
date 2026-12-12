@@ -101,7 +101,10 @@ class CloudflareController extends AdminController
         return [$result['ok'], $result['ok'] ? \ucfirst($description) . ' done.' : $result['error']];
     }
 
-    /** @param string[] $urls @return array{ok: bool, error: string} */
+    /**
+     * @param string[] $urls
+     * @return array{ok: bool, error: string}
+     */
     private function purgeUrls(CloudflarePurger $purger, array $urls): array
     {
         $noneOnThisSite = $urls === [];

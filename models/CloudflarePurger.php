@@ -37,7 +37,11 @@ class CloudflarePurger
         return new self(config: $config, client: $client);
     }
 
-    /** Purge these file URLs (full URLs, as visitors request them). No-op when not configured. */
+    /**
+     * Purge these file URLs (full URLs, as visitors request them). No-op when not configured.
+     *
+     * @param string[] $urls
+     */
     public static function purge(array $urls): bool
     {
         return self::fromSiteConfig()->queue(urls: \array_values($urls), wholeSite: false);
@@ -49,7 +53,10 @@ class CloudflarePurger
         return self::fromSiteConfig()->queue(urls: [], wholeSite: true);
     }
 
-    /** @param string[] $urls @return bool true when sent or held for the next call, false when nothing was done */
+    /**
+     * @param string[] $urls
+     * @return bool true when sent or held for the next call, false when nothing was done
+     */
     public function queue(array $urls, bool $wholeSite): bool
     {
         $nothingToDo = !$this->config->isConfigured() || (!$wholeSite && $urls === []);
@@ -93,7 +100,10 @@ class CloudflarePurger
         return $this->recorded($this->client->purgeEverything());
     }
 
-    /** @param string[] $urls @return array{ok: bool, error: string} */
+    /**
+     * @param string[] $urls
+     * @return array{ok: bool, error: string}
+     */
     public function sendUrls(array $urls): array
     {
         return $this->recorded($this->client->purgeFiles($urls));
@@ -117,7 +127,10 @@ class CloudflarePurger
         $this->writeState(['sent' => $state['sent'], 'pending' => false, 'site' => false, 'urls' => []]);
     }
 
-    /** @param array{ok: bool, error: string} $result @return array{ok: bool, error: string} */
+    /**
+     * @param array{ok: bool, error: string} $result
+     * @return array{ok: bool, error: string}
+     */
     private function recorded(array $result): array
     {
         $state = $this->readState();

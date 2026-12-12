@@ -24,13 +24,19 @@ class CloudflareClient
         $this->transport = $transport ?? [self::class, 'curl'];
     }
 
-    /** @param string[] $hostnames @return array{ok: bool, error: string} */
+    /**
+     * @param string[] $hostnames
+     * @return array{ok: bool, error: string}
+     */
     public function purgeHostnames(array $hostnames): array
     {
         return $this->purge(['hosts' => \array_values($hostnames)]);
     }
 
-    /** @param string[] $urls @return array{ok: bool, error: string} */
+    /**
+     * @param string[] $urls
+     * @return array{ok: bool, error: string}
+     */
     public function purgeFiles(array $urls): array
     {
         $result = ['ok' => true, 'error' => ''];
@@ -75,13 +81,19 @@ class CloudflareClient
         return $this->outcome($this->call('PATCH', '/settings/development_mode', ['value' => $on ? 'on' : 'off']));
     }
 
-    /** @param array<string, mixed> $body @return array{ok: bool, error: string} */
+    /**
+     * @param array<string, mixed> $body
+     * @return array{ok: bool, error: string}
+     */
     private function purge(array $body): array
     {
         return $this->outcome($this->call('POST', '/purge_cache', $body));
     }
 
-    /** @param ?array<string, mixed> $body @return ?array<string, mixed> */
+    /**
+     * @param ?array<string, mixed> $body
+     * @return ?array<string, mixed>
+     */
     private function call(string $method, string $path, ?array $body = null): ?array
     {
         $url = self::API . '/zones/' . \rawurlencode($this->zoneId) . $path;
@@ -89,7 +101,10 @@ class CloudflareClient
         return ($this->transport)($method, $url, $this->apiToken, $body);
     }
 
-    /** @param ?array<string, mixed> $answer @return array{ok: bool, error: string} */
+    /**
+     * @param ?array<string, mixed> $answer
+     * @return array{ok: bool, error: string}
+     */
     private function outcome(?array $answer): array
     {
         $unreachable = $answer === null;
@@ -103,7 +118,10 @@ class CloudflareClient
         return ['ok' => false, 'error' => $message];
     }
 
-    /** @param ?array<string, mixed> $body @return ?array<string, mixed> */
+    /**
+     * @param ?array<string, mixed> $body
+     * @return ?array<string, mixed>
+     */
     public static function curl(string $method, string $url, string $token, ?array $body): ?array
     {
         $ch = \curl_init($url);

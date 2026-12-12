@@ -62,7 +62,10 @@ class CloudflareMcp
         return ['purged' => $scope, 'message' => 'Cloudflare cache cleared'];
     }
 
-    /** @param string[] $urls @return array{ok: bool, error: string} */
+    /**
+     * @param string[] $urls
+     * @return array{ok: bool, error: string}
+     */
     private static function sendUrls(CloudflarePurger $purger, array $urls): array
     {
         $noneOnThisSite = $urls === [];
@@ -71,7 +74,10 @@ class CloudflareMcp
         return $purger->sendUrls($urls);
     }
 
-    /** @param array<string, mixed> $arguments @return string[] only URLs on this site's hostnames */
+    /**
+     * @param array<string, mixed> $arguments
+     * @return string[] only URLs on this site's hostnames
+     */
     private static function urls(array $arguments): array
     {
         $hostnames = CloudflareConfig::load()->hostnames;
