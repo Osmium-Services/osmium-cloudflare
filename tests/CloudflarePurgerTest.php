@@ -127,7 +127,9 @@ final class CloudflarePurgerTest extends TestCase
 
         $this->purger()->sendUrls($urls);
         $this->assertCount(3, $this->calls);
-        $this->assertCount(5, $this->calls[2][2]['files']);
+        $body = $this->calls[2][2];
+        $this->assertNotNull($body);
+        $this->assertCount(5, $body['files']);
     }
 
     public function testEverythingAndDevelopmentModeShapes(): void
